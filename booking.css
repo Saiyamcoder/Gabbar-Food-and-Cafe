@@ -1,0 +1,258 @@
+/* ─── BOOKING PAGE STYLES ─── */
+
+.booking-page {
+  margin-top: 92px;
+  min-height: 100vh;
+  background: var(--cream);
+}
+
+/* PAGE HERO */
+.booking-hero {
+  position: relative;
+  height: 320px;
+  display: flex;
+  align-items: flex-end;
+  padding: 60px;
+  overflow: hidden;
+  background: url('cafe_exterior.webp') center/cover no-repeat;
+}
+.booking-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(44,26,8,0.88), rgba(44,26,8,0.6));
+}
+.booking-hero-content { position: relative; z-index: 2; }
+
+/* BOOKING LAYOUT */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px 60px;
+  align-items: start;
+}
+
+/* INFO PANEL */
+.booking-info { position: sticky; top: 110px; }
+.booking-info-card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  border-left: 4px solid var(--gold);
+}
+.booking-info-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--brown-dark);
+  margin-bottom: 24px;
+}
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.info-item:last-child { margin-bottom: 0; }
+.info-icon {
+  width: 46px; height: 46px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.info-text strong {
+  display: block;
+  color: var(--brown-dark);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.info-text span {
+  color: var(--text-mid);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.booking-perks {
+  background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+  border-radius: 20px;
+  padding: 32px;
+  margin-top: 24px;
+}
+.booking-perks h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+}
+.perk-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--gold-pale);
+  font-size: 0.88rem;
+}
+.perk-item::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+/* BOOKING FORM */
+.booking-form-card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+}
+.booking-form-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  color: var(--brown-dark);
+  margin-bottom: 8px;
+}
+.booking-form-card > p {
+  color: var(--text-mid);
+  font-size: 0.93rem;
+  margin-bottom: 36px;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-group { margin-bottom: 22px; }
+.form-group label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--brown-dark);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.form-group label span { color: var(--gold); }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid rgba(200,149,42,0.2);
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  background: var(--cream);
+  transition: all 0.3s;
+  outline: none;
+  appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(200,149,42,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23C8952A' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+/* OCCASION PILLS */
+.occasion-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.occasion-pill input[type="radio"] { display: none; }
+.occasion-pill label {
+  padding: 9px 18px;
+  border-radius: 50px;
+  border: 2px solid rgba(200,149,42,0.3);
+  color: var(--text-mid);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  transition: all 0.3s;
+}
+.occasion-pill input:checked + label {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--brown-dark);
+  font-weight: 600;
+}
+.occasion-pill label:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* SUBMIT */
+.form-submit-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+  color: var(--gold-pale);
+  border: none;
+  border-radius: 14px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+  letter-spacing: 0.03em;
+  position: relative;
+  overflow: hidden;
+}
+.form-submit-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.form-submit-btn:hover::after { opacity: 1; }
+.form-submit-btn span { position: relative; z-index: 1; }
+.form-submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(44,26,8,0.25); color: var(--brown-dark); }
+
+/* SUCCESS MESSAGE */
+.booking-success {
+  display: none;
+  text-align: center;
+  padding: 60px 40px;
+}
+.booking-success.show { display: block; }
+.success-icon { font-size: 5rem; margin-bottom: 20px; animation: pop 0.5s ease; }
+@keyframes pop { 0%{transform:scale(0)} 70%{transform:scale(1.15)} 100%{transform:scale(1)} }
+.booking-success h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--brown-dark);
+  margin-bottom: 12px;
+}
+.booking-success p { color: var(--text-mid); font-size: 1rem; line-height: 1.7; }
+.booking-success .btn-primary { display: inline-block; margin-top: 28px; }
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .booking-layout { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
+  .booking-info { position: static; order: 2; }
+  .booking-form-card { order: 1; }
+  .booking-hero { padding: 40px 24px; height: 260px; }
+  .booking-form-card { padding: 32px 24px; }
+}
+@media(max-width: 540px) {
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .booking-form-card { padding: 24px 18px; }
+}
